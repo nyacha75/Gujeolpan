@@ -1,420 +1,1712 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>최애 구절판 메이커</title>
-<meta name="description" content="구절판 모양 틀에 좋아하는 캐릭터들을 모아봅시다!">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231d5bf0%22/%3E%3Cpath d=%22M12 6h8l6 6v8l-6 6h-8l-6-6v-8z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>최애 구절판 메이커</title>
+    <meta name="description" content="구절판 모양 틀에 좋아하는 캐릭터들을 모아봅시다!" />
+    <link rel="icon" type="image/png" href="쏘랑.png" />
+    <link rel="apple-touch-icon" href="쏘랑.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f5f7fb, #0b0f1a);
+        --ink: light-dark(#111a2e, #e9eefb);
+        --muted: light-dark(#667189, #97a3bd);
+        --card: light-dark(#ffffff, #141a29);
+        --line: light-dark(#e3e8f2, #242c40);
+        --soft: light-dark(#eef3ff, #1a2440);
+        --blue: light-dark(#1d5bf0, #6a95ff);
+        --on-blue: light-dark(#ffffff, #08122b);
+        --shadow: light-dark(0 1px 2px #111a2e0d, 0 1px 2px #0006);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
 
-:root{color-scheme:light dark;
- --bg:light-dark(#f5f7fb,#0b0f1a);--ink:light-dark(#111a2e,#e9eefb);--mut:light-dark(#667189,#97a3bd);
- --card:light-dark(#ffffff,#141a29);--line:light-dark(#e3e8f2,#242c40);--soft:light-dark(#eef3ff,#1a2440);
- --blue:light-dark(#1d5bf0,#6a95ff);--blueInk:light-dark(#fff,#08122b);
- --shadow:light-dark(0 1px 2px #111a2e0d,0 1px 2px #0006);--r:16px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 56px}
-h1{font-size:clamp(26px,3.4vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:15px;font-weight:700;line-height:1.3;margin:0}
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 "Noto Sans KR",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 3.4vw, 34px);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
 
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
-.sub{margin:6px 0 12px;color:var(--mut);max-width:52ch}
-.tips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tips li{font-size:12.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.tips b{color:var(--ink);font-weight:500;margin-right:4px}
-#reset{flex:none;min-height:38px;font-size:14px;color:var(--blue)}
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 48px) max(4vw, 16px) 56px;
+      }
 
-.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start}
-.left{position:sticky;top:16px;display:grid;gap:10px}
-.right{display:flex;flex-direction:column;gap:12px}
-.box{}
-.stage{position:relative;aspect-ratio:1;overflow:hidden;background:#fff}
-#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;display:block;-webkit-user-select:none;user-select:none}
-.acts{display:flex;gap:6px;justify-content:flex-end}
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .subtitle {
+        margin: 6px 0 12px;
+        color: var(--muted);
+      }
+      .tips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tips li {
+        padding: 3px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .tips b {
+        margin-right: 4px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .tools {
+        display: flex;
+        flex: none;
+        gap: 6px;
+      }
+      .tools .btn {
+        width: 40px;
+        min-height: 40px;
+      }
+      #resetBtn {
+        color: var(--blue);
+      }
+      #resetBtn.armed {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;gap:14px;box-shadow:var(--shadow)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.tgtw{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.tgt{background:var(--soft);color:var(--blue);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12.5px}
-.lab{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin-bottom:6px}
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+        align-items: start;
+      }
+      .canvas-col {
+        position: sticky;
+        top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+      .side-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+        background: #fff;
+      }
+      #board {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .history {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
 
-.btn{font:inherit;font-size:14.5px;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,opacity .15s}
-.btn:hover:not(:disabled){border-color:var(--blue)}
-.btn:disabled{opacity:.4;cursor:default}
-.pri{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
-.pri:hover:not(:disabled){filter:brightness(1.07)}
-.sec{background:var(--soft);border-color:transparent;color:var(--blue)}
-.ic{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
-.btn:focus-visible,input:focus-visible,#cv:focus-visible,.num button:focus-visible,summary:focus-visible,.sw label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
-.tip{position:relative}
-.tip::after,.tip::before{position:absolute;left:50%;pointer-events:none;opacity:0;transform:translate(-50%,4px);transition:opacity .15s,transform .15s;z-index:10}
-.tip::after{content:attr(data-tip);bottom:calc(100% + 10px);background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:500;padding:7px 11px;border-radius:9px;white-space:nowrap}
-.tip::before{content:'';bottom:calc(100% + 4px);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-.tip:hover::after,.tip:hover::before,.tip:focus-visible::after,.tip:focus-visible::before{opacity:1;transform:translate(-50%,0)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#save{width:100%;min-height:52px;font-size:15.5px}
+      .panel {
+        display: grid;
+        gap: 14px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .selected-info {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .selected-name {
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--blue);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
 
-details.panel>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;margin:-2px 0;border-radius:6px}
-details.panel>summary::-webkit-details-marker{display:none}
-details.panel>summary::after{content:'';border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--mut);transition:transform .2s}
-details.panel[open]>summary::after{transform:rotate(180deg)}
-details.panel:not([open]){gap:0}
-.deco{display:grid;margin-top:2px}
-.fld{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.fld:last-child{padding-bottom:0}
-.fld .lab{margin:0;font-size:14px;font-weight:500;color:var(--ink)}
-.num{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);height:44px}
-.num input{width:52px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:center;-moz-appearance:textfield;appearance:textfield}
-.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.num .arr{display:flex;flex-direction:column;border-left:1px solid var(--line)}
-.num button{flex:1;width:34px;border:0;background:transparent;color:var(--mut);font-size:9px;cursor:pointer;padding:0;line-height:1}
-.num button+button{border-top:1px solid var(--line)}
-.num button:hover{background:var(--soft);color:var(--blue)}
-.seg{display:inline-flex;height:44px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;padding:0 12px;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-checked=true]{background:var(--soft);color:var(--blue);font-weight:700}
-.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.sw label{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 6px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--card)}
-.sw input[type=color]{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;border-radius:8px}
-.sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}.sw input[type=color]::-webkit-color-swatch{border:1px solid var(--line);border-radius:8px}
-.sw input[type=color]::-moz-color-swatch{border:1px solid var(--line);border-radius:8px}
+      .btn {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-size: 14.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          opacity 0.15s;
+      }
+      .btn:hover:not(:disabled) {
+        border-color: var(--blue);
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .btn-primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--on-blue);
+      }
+      .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.07);
+      }
+      .btn-soft {
+        background: var(--soft);
+        border-color: transparent;
+        color: var(--blue);
+      }
+      .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        padding: 0;
+      }
+      #saveBtn {
+        width: 100%;
+        min-height: 52px;
+        font-size: 15.5px;
+      }
+      .btn:focus-visible,
+      input:focus-visible,
+      #board:focus-visible,
+      .stepper button:focus-visible,
+      summary:focus-visible,
+      .color-pick:focus-within {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
 
-.ov{position:fixed;inset:0;background:#0b0f1a99;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.ov[hidden]{display:none}
-.sheet{background:var(--card);color:var(--ink);width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;padding:18px 20px 20px;display:grid;gap:14px;box-shadow:0 30px 60px -20px #000a}
-.shHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.x{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:24px;cursor:pointer}
-.hint{margin:0;color:var(--mut);font-size:13px}
-.prev img{width:100%;border-radius:12px;display:block}
-.ghost{position:fixed;left:0;top:0;width:80px;height:80px;object-fit:cover;border-radius:12px;border:3px solid #fff;box-shadow:0 12px 30px -6px #000a;pointer-events:none;z-index:40;transform:translate(-50%,-115%) rotate(-3deg)}
-.ghost[hidden]{display:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:13.5px;max-width:min(92vw,440px);text-align:center;transition:.22s;pointer-events:none;z-index:50}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+      [data-tip] {
+        position: relative;
+      }
+      [data-tip]::before,
+      [data-tip]::after {
+        position: absolute;
+        left: 50%;
+        z-index: 10;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 4px);
+        transition:
+          opacity 0.15s,
+          transform 0.15s;
+      }
+      [data-tip]::after {
+        content: attr(data-tip);
+        bottom: calc(100% + 10px);
+        padding: 7px 11px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      [data-tip]::before {
+        content: "";
+        bottom: calc(100% + 4px);
+        border: 6px solid transparent;
+        border-top-color: var(--ink);
+        border-bottom: 0;
+      }
+      [data-tip]:hover::before,
+      [data-tip]:hover::after,
+      [data-tip]:focus-visible::before,
+      [data-tip]:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .tip-below::after {
+        top: calc(100% + 10px);
+        bottom: auto;
+      }
+      .tip-below::before {
+        top: calc(100% + 4px);
+        bottom: auto;
+        border-top: 0;
+        border-bottom: 6px solid var(--ink);
+      }
+      .tools .btn:last-of-type::after {
+        right: 0;
+        left: auto;
+        transform: translate(0, 4px);
+      }
+      .tools .btn:last-of-type:hover::after,
+      .tools .btn:last-of-type:focus-visible::after {
+        transform: translate(0, 0);
+      }
 
-@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}
- .top{margin-bottom:18px}
- .left{top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -2px}
- .box,.acts{width:min(100%,46dvh);margin-inline:auto}
-}
-@media(max-width:600px){.ov{align-items:flex-end;padding:0}.sheet{border-radius:20px 20px 0 0;max-height:88dvh}
- .panel{padding:16px}}
-@media(prefers-reduced-motion:reduce){.toast,.btn,details.panel>summary::after{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div><h1>최애 구절판</h1>
-    <p class="sub">구절판 모양 틀에 좋아하는 캐릭터들을 모아봅시다!</p>
-    <ul class="tips">
-      <li><b>휠 · 두 손가락</b>사진 배율 조절</li>
-      <li><b>꾹 눌러서 드래그</b>칸 자리 바꾸기</li>
-    </ul></div>
-    <button class="btn" id="reset">초기화</button>
-  </header>
-  <div class="main">
-    <div class="left">
-      <div class="box"><div class="stage"><canvas id="cv" tabindex="0" aria-label="구절판 캔버스. 칸을 누르면 그 칸이 선택돼요"></canvas></div></div>
-      <div class="acts">
-        <button class="btn ic" id="undo" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-        <button class="btn ic" id="redo" aria-label="앞으로" title="앞으로 (Ctrl+Shift+Z)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      details.panel > summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: -2px 0;
+        border-radius: 6px;
+        list-style: none;
+        cursor: pointer;
+      }
+      details.panel > summary::-webkit-details-marker {
+        display: none;
+      }
+      details.panel > summary::after {
+        content: "";
+        border-top: 7px solid var(--muted);
+        border-right: 6px solid transparent;
+        border-left: 6px solid transparent;
+        transition: transform 0.2s;
+      }
+      details.panel[open] > summary::after {
+        transform: rotate(180deg);
+      }
+      details.panel:not([open]) {
+        gap: 0;
+      }
+
+      .settings {
+        display: grid;
+        margin-top: 2px;
+      }
+      .setting {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .setting:last-child {
+        padding-bottom: 0;
+      }
+      .setting-label {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .stepper {
+        display: inline-flex;
+        align-items: stretch;
+        height: 44px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+      .stepper input {
+        width: 52px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+      .stepper input::-webkit-inner-spin-button,
+      .stepper input::-webkit-outer-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
+      }
+      .stepper-arrows {
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--line);
+      }
+      .stepper button {
+        flex: 1;
+        width: 34px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .stepper button + button {
+        border-top: 1px solid var(--line);
+      }
+      .stepper button:hover {
+        background: var(--soft);
+        color: var(--blue);
+      }
+
+      .segmented {
+        display: inline-flex;
+        height: 44px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+      .segmented button {
+        padding: 0 12px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+      .segmented button + button {
+        border-left: 1px solid var(--line);
+      }
+      .segmented button[aria-checked="true"] {
+        background: var(--soft);
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .segmented button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: -2px;
+      }
+
+      .color-pick {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 14px 0 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+      .color-pick input {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        cursor: pointer;
+      }
+      .color-pick input::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      .color-pick input::-webkit-color-swatch {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .color-pick input::-moz-color-swatch {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: #0b0f1a99;
+      }
+      .modal[hidden] {
+        display: none;
+      }
+      .modal-card {
+        display: grid;
+        gap: 14px;
+        width: min(460px, 100%);
+        max-height: calc(100dvh - 32px);
+        overflow: auto;
+        padding: 18px 20px 20px;
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 30px 60px -20px #000a;
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .modal-close {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--muted);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      .modal-card img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+      }
+      .modal-hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .drag-ghost {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 40;
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border: 3px solid #fff;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px -6px #000a;
+        pointer-events: none;
+        transform: translate(-50%, -115%) rotate(-3deg);
+      }
+      .drag-ghost[hidden] {
+        display: none;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        z-index: 50;
+        max-width: min(92vw, 440px);
+        padding: 11px 16px;
+        border-radius: 12px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 13.5px;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 16px);
+        transition: 0.22s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .header {
+          flex-direction: column;
+          margin-bottom: 18px;
+        }
+        .canvas-col {
+          top: 0;
+          z-index: 5;
+          margin: 0 -2px;
+          padding: 8px 0;
+          background: var(--bg);
+        }
+        .stage,
+        .history {
+          width: min(100%, 46dvh);
+          margin-inline: auto;
+        }
+      }
+      @media (max-width: 600px) {
+        .modal {
+          align-items: flex-end;
+          padding: 0;
+        }
+        .modal-card {
+          max-height: 88dvh;
+          border-radius: 20px 20px 0 0;
+        }
+        .panel {
+          padding: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .toast,
+        .btn,
+        details.panel > summary::after {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <h1>최애 구절판 메이커</h1>
+          <p class="subtitle">구절판 모양 틀에 좋아하는 캐릭터들을 모아봅시다!</p>
+          <ul class="tips">
+            <li><b>휠 · 두 손가락</b>사진 배율 조절</li>
+            <li><b>꾹 눌러서 드래그</b>칸 자리 바꾸기</li>
+          </ul>
+        </div>
+        <div class="tools">
+          <button
+            class="btn btn-icon tip-below"
+            id="backupBtn"
+            aria-label="사진과 설정을 json 파일로 저장"
+            data-tip="사진과 설정을 json 파일로 저장"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 4v11" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+          </button>
+          <button
+            class="btn btn-icon tip-below"
+            id="restoreBtn"
+            aria-label="백업 파일 불러오기"
+            data-tip="백업 파일 불러오기"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5" />
+              <path d="M12 18v-6" />
+              <path d="m9 15 3-3 3 3" />
+            </svg>
+          </button>
+          <button class="btn btn-icon tip-below" id="resetBtn" aria-label="초기화" data-tip="초기화">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16" />
+              <path d="M10 11v6M14 11v6" />
+              <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+              <path d="M9 7V4h6v3" />
+            </svg>
+          </button>
+          <input type="file" id="restoreInput" accept=".json,application/json" hidden />
+        </div>
+      </header>
+
+      <main class="layout">
+        <div class="canvas-col">
+          <div class="stage">
+            <canvas id="board" tabindex="0" aria-label="구절판 캔버스. 칸을 누르면 그 칸이 선택돼요"></canvas>
+          </div>
+          <div class="history">
+            <button class="btn btn-icon" id="undoBtn" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 14 4 9l5-5" />
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+              </svg>
+            </button>
+            <button class="btn btn-icon" id="redoBtn" aria-label="앞으로" title="앞으로 (Ctrl+Shift+Z)">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m15 14 5-5-5-5" />
+                <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <section class="panel" aria-labelledby="insertTitle">
+            <div class="panel-head">
+              <h2 id="insertTitle">이미지 삽입</h2>
+              <span class="selected-info">선택한 칸 <span class="selected-name" id="selectedName">가운데</span></span>
+            </div>
+            <div class="two-col">
+              <button class="btn btn-soft" id="uploadBtn" data-tip="한 번에 여러 장도 첨부할 수 있어요!">
+                파일 업로드
+              </button>
+              <button class="btn btn-soft" id="pasteBtn">붙여넣기</button>
+            </div>
+            <input type="file" id="uploadInput" accept="image/*" multiple hidden />
+          </section>
+
+          <details class="panel">
+            <summary><h2>레이아웃 설정</h2></summary>
+            <div class="settings">
+              <div class="setting">
+                <span class="setting-label" id="countLabel">주변 칸 수</span>
+                <div class="stepper" role="group" aria-labelledby="countLabel">
+                  <input type="number" id="countInput" inputmode="numeric" aria-labelledby="countLabel" />
+                  <div class="stepper-arrows">
+                    <button type="button" id="countUp" aria-label="칸 늘리기">▲</button>
+                    <button type="button" id="countDown" aria-label="칸 줄이기">▼</button>
+                  </div>
+                </div>
+              </div>
+              <div class="setting">
+                <span class="setting-label" id="widthLabel">선 두께</span>
+                <div class="stepper" role="group" aria-labelledby="widthLabel">
+                  <input type="number" id="widthInput" inputmode="numeric" aria-labelledby="widthLabel" />
+                  <div class="stepper-arrows">
+                    <button type="button" id="widthUp" aria-label="두껍게">▲</button>
+                    <button type="button" id="widthDown" aria-label="얇게">▼</button>
+                  </div>
+                </div>
+              </div>
+              <div class="setting">
+                <span class="setting-label">선 색</span>
+                <label class="color-pick"
+                  ><input type="color" id="colorInput" value="#ffffff" aria-label="구분선 색 고르기" /><span
+                    id="colorText"
+                    >#FFFFFF</span
+                  ></label
+                >
+              </div>
+              <div class="setting">
+                <span class="setting-label" id="sizeLabel">저장 크기</span>
+                <div class="segmented" id="sizeGroup" role="radiogroup" aria-labelledby="sizeLabel">
+                  <button type="button" role="radio" data-size="2000">2000</button>
+                  <button type="button" role="radio" data-size="3000">3000</button>
+                  <button type="button" role="radio" data-size="4000">4000</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <button class="btn btn-primary" id="saveBtn">PNG로 저장</button>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal" id="previewModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="modal-head">
+          <h2 id="previewTitle">완성!</h2>
+          <button class="modal-close" id="previewClose" aria-label="닫기">×</button>
+        </div>
+        <img id="previewImg" alt="완성된 구절판" />
+        <p class="modal-hint">이미지를 길게 누르거나 오른쪽 클릭해서 저장할 수 있어요.</p>
       </div>
     </div>
+    <img class="drag-ghost" id="dragGhost" alt="" hidden />
+    <div class="toast" id="toast" role="status"></div>
 
-    <div class="right">
-      <section class="panel" aria-labelledby="pT">
-        <div class="head"><h2 id="pT">이미지 삽입</h2><span class="tgtw">선택한 칸 <span class="tgt" id="tgt">가운데</span></span></div>
-        <div class="row2"><button class="btn sec tip" id="upBtn" data-tip="한 번에 여러 장도 첨부할 수 있어요!">파일 업로드</button><button class="btn sec" id="pasteBtn">붙여넣기</button></div>
-        <input type="file" id="file" accept="image/*" multiple hidden>
-      </section>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id);
 
-      <details class="panel" id="deco">
-        <summary><h2 id="dT">레이아웃 설정</h2></summary>
-        <div class="deco">
-          <div class="fld"><span class="lab" id="nL">주변 칸 수</span>
-            <div class="num" role="group" aria-labelledby="nL"><input type="number" id="n" inputmode="numeric" aria-labelledby="nL"><div class="arr"><button type="button" id="nUp" aria-label="칸 늘리기">▲</button><button type="button" id="nDn" aria-label="칸 줄이기">▼</button></div></div></div>
-          <div class="fld"><span class="lab" id="lwL">선 두께</span>
-            <div class="num" role="group" aria-labelledby="lwL"><input type="number" id="lw" inputmode="numeric" aria-labelledby="lwL"><div class="arr"><button type="button" id="lwUp" aria-label="두껍게">▲</button><button type="button" id="lwDn" aria-label="얇게">▼</button></div></div></div>
-          <div class="fld"><span class="lab">선 색</span>
-            <div class="sw"><label id="pickL" title="색 고르기"><input type="color" id="lineC" value="#ffffff" aria-label="구분선 색 고르기"><span id="hex">#FFFFFF</span></label></div></div>
-          <div class="fld"><span class="lab" id="oL">저장 크기</span>
-            <div class="seg" role="radiogroup" aria-labelledby="oL"><button type="button" role="radio" data-o="2000">2000</button><button type="button" role="radio" data-o="3000">3000</button><button type="button" role="radio" data-o="4000">4000</button></div></div>
-        </div>
-      </details>
-      <div class="saveRow"><button class="btn pri" id="save">PNG로 저장</button></div>
-    </div>
-  </div>
-</div>
+        const SETTINGS_KEY = "choiae-gujeolpan-settings";
+        const BACKUP_APP = "choiae-gujeolpan";
+        const MIN_COUNT = 3;
+        const MAX_COUNT = 12;
+        const MAX_LINE = 40;
+        const SIZES = [2000, 3000, 4000];
+        const ACCENT = "#1d5bf0";
+        const HISTORY_LIMIT = 40;
+        const MSG_NO_IMAGE = "복사된 이미지가 없어요. 이미지를 먼저 복사해 주세요.";
+        const MSG_ONLY_IMAGES = "이미지 파일만 넣을 수 있어요";
+        const MSG_NOT_BACKUP = "백업 파일이 아니에요";
 
-<div class="ov" id="pv" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pvT">
-    <div class="shHead"><h2 id="pvT">완성!</h2><button class="x" id="pvX" aria-label="닫기">×</button></div>
-    <div class="prev"><img id="pvImg" alt="완성된 구절판"></div>
-    <p class="hint">이미지를 길게 누르거나 오른쪽 클릭해서 저장할 수 있어요.</p>
-  </div>
-</div>
-<img class="ghost" id="ghost" alt="" hidden>
-<div class="toast" id="toast" role="status"></div>
+        const board = $("board");
+        const boardCtx = board.getContext("2d");
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const cv=$('cv'),ctx=cv.getContext('2d');
-const MINN=3,MAXN=12,MAXLW=40,ACC='#1d5bf0';
-const KEY='choiae-gujeolpan-v3',OUTS=[2000,3000,4000];
-try{localStorage.removeItem('choiae-gujeolpan-v2')}catch(e){}
-const blank=()=>({id:null,scale:1,ox:0,oy:0});
+        const emptyCell = () => ({ id: null, scale: 1, ox: 0, oy: 0 });
+        const emptyCells = () => Array.from({ length: MAX_COUNT + 1 }, emptyCell);
+        const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+        const isImageType = (type) => /^image\//.test(type || "");
+        const isHexColor = (v) => /^#[0-9a-f]{6}$/i.test(v || "");
+        const newId = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const cellName = (i) => (i < 0 ? "없음" : i === 0 ? "가운데" : i + "번");
 
-let st={n:8,line:'#ffffff',lw:8,out:2000,cells:Array.from({length:MAXN+1},blank)};
-const cache=new Map();
-let sel=0,hover=-1,hist=[],last=null,saveWarned=false;
-const nameOf=i=>i===0?'가운데':i+'번';
+        let state = { count: 8, line: "#ffffff", width: 8, size: 2000, cells: emptyCells() };
+        let selected = 0;
+        let hovered = -1;
+        let past = [];
+        let future = [];
+        let current = null;
 
-function geo(S,N){
-  const c=S/2,d=Math.PI/180,h=180/N;
-  const R=.27*S*Math.sqrt(2*Math.SQRT2/(N/2*Math.sin(2*Math.PI/N)));
-  const v=a=>[c+R*Math.cos(a*d),c+R*Math.sin(a*d)];
-  const ray=a=>{const dx=Math.cos(a*d),dy=Math.sin(a*d);
-    const tx=Math.abs(dx)<1e-9?1e9:((dx>0?S:0)-c)/dx,ty=Math.abs(dy)<1e-9?1e9:((dy>0?S:0)-c)/dy;
-    const t=Math.min(tx,ty);return [c+dx*t,c+dy*t]};
-  const CORN=[[-135,[0,0]],[-45,[S,0]],[45,[S,S]],[135,[0,S]]];
-  const P=[Array.from({length:N},(_,i)=>v(-90-h+360*i/N))];
-  for(let k=0;k<N;k++){
-    const th=-90+360*k/N,a=th-h,b=th+h,p=[v(a),v(b),ray(b)];
-    CORN.map(([f,pt])=>[((f-a)%360+360)%360,pt]).filter(([q])=>q>1e-6&&q<2*h-1e-6).sort((x,y)=>y[0]-x[0]).forEach(([,pt])=>p.push(pt));
-    p.push(ray(a));P.push(p);
-  }
-  return P;
-}
-const bbox=p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);const x=Math.min(...xs),y=Math.min(...ys);return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}};
-const path=(g,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()};
-function inside(pt,p){let o=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];
-  if((yi>pt[1])!==(yj>pt[1])&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)o=!o}return o}
-function hit(pt,S){const P=geo(S,st.n);for(let i=0;i<P.length;i++)if(inside(pt,P[i]))return i;return -1}
-function cellAt(x,y){const r=cv.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)return -1;
-  return hit([(x-r.left)/r.width*cv.width,(y-r.top)/r.height*cv.height],cv.width)}
+        const library = new Map();
+        const imageOf = (cell) => cell?.id && library.get(cell.id)?.img;
 
-function draw(g,S,exp){
-  const P=geo(S,st.n),lw=st.lw*S/1000;
-  g.clearRect(0,0,S,S);g.fillStyle=st.line;g.fillRect(0,0,S,S);
-  P.forEach((p,i)=>{
-    const c=st.cells[i],img=c.id&&cache.get(c.id);
-    g.save();path(g,p);g.clip();
-    if(img&&img.naturalWidth){
-      const b=bbox(p),iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(b.w/iw,b.h/ih)*c.scale,w=iw*s,h=ih*s;
-      g.drawImage(img,b.x+b.w/2+c.ox*S-w/2,b.y+b.h/2+c.oy*S-h/2,w,h);
-    }else{
-      g.fillStyle=i===0?'#e9eef8':'#f0f3f9';g.fill();
-      if(!exp){
-        const m=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]),rad=S*(i===0?.022:.016);
-        g.strokeStyle='#a9b6d3';g.lineWidth=S*.004;g.lineCap='round';g.beginPath();
-        g.moveTo(m[0]-rad,m[1]);g.lineTo(m[0]+rad,m[1]);g.moveTo(m[0],m[1]-rad);g.lineTo(m[0],m[1]+rad);g.stroke();
-      }
-    }
-    if(!exp&&i===hover){g.fillStyle='#1d5bf033';g.fill()}
-    g.restore();
-  });
-  if(lw>0){g.strokeStyle=st.line;g.lineWidth=lw;g.lineJoin='round';P.forEach(p=>{path(g,p);g.stroke()});g.lineWidth=lw*2;g.strokeRect(0,0,S,S)}
-  const mark=hover>=0?hover:sel;
-  if(!exp&&mark>=0&&mark<P.length){g.save();path(g,P[mark]);g.clip();g.fillStyle='rgba(64,160,255,.14)';g.fill();g.strokeStyle=ACC;g.lineWidth=S*.009+lw;g.stroke();g.restore()}
-}
-function render(){if(sel>st.n)sel=0;draw(ctx,cv.width,false);$('tgt').textContent=nameOf(sel);$('save').disabled=!st.cells.slice(0,st.n+1).some(c=>c.id&&cache.has(c.id))}
-const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(!w)return;const n=Math.min(1800,Math.round(w*(window.devicePixelRatio||1)));if(cv.width!==n)cv.width=cv.height=n;render()});
-ro.observe(cv);
+        function shapes(S, n) {
+          const c = S / 2;
+          const rad = Math.PI / 180;
+          const half = 180 / n;
+          const R = 0.27 * S * Math.sqrt((2 * Math.SQRT2) / ((n / 2) * Math.sin((2 * Math.PI) / n)));
+          const vertex = (a) => [c + R * Math.cos(a * rad), c + R * Math.sin(a * rad)];
+          const edgeHit = (a) => {
+            const dx = Math.cos(a * rad);
+            const dy = Math.sin(a * rad);
+            const tx = Math.abs(dx) < 1e-9 ? Infinity : ((dx > 0 ? S : 0) - c) / dx;
+            const ty = Math.abs(dy) < 1e-9 ? Infinity : ((dy > 0 ? S : 0) - c) / dy;
+            const t = Math.min(tx, ty);
+            return [c + dx * t, c + dy * t];
+          };
+          const corners = [
+            [-135, [0, 0]],
+            [-45, [S, 0]],
+            [45, [S, S]],
+            [135, [0, S]],
+          ];
 
-const snap=()=>({n:st.n,line:st.line,lw:st.lw,cells:st.cells.map(c=>({...c}))});
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(!saveWarned){saveWarned=true;toast('브라우저 저장 공간이 부족해 자동 저장은 꺼졌어요. 다 만들면 PNG로 저장해 주세요.')}}}
-let fut=[];
-function hbtn(){$('undo').disabled=!hist.length;$('redo').disabled=!fut.length}
-function commit(){if(last)hist.push(last);if(hist.length>40)hist.shift();fut=[];last=snap();persist();hbtn()}
-function apply(s){st={n:s.n,line:s.line,lw:s.lw,out:st.out,cells:s.cells.map(c=>({...c}))};syncUI();render()}
-function undo(){if(!hist.length)return;fut.push(last);last=hist.pop();apply(last);persist();hbtn()}
-function redo(){if(!fut.length)return;hist.push(last);last=fut.pop();apply(last);persist();hbtn()}
-$('undo').onclick=undo;$('redo').onclick=redo;
-document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.isContentEditable))return;
-  const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();redo()}});
-const DB=(()=>{let p=null;
-  const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('choiae-gujeolpan',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
-  const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('img',mode),q=fn(t.objectStore('img'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
-  return {put:(k,v)=>run('readwrite',s=>s.put(v,k)).catch(()=>{}),get:k=>run('readonly',s=>s.get(k)).catch(()=>null),
-    keys:()=>run('readonly',s=>s.getAllKeys()).catch(()=>[]),del:k=>run('readwrite',s=>s.delete(k)).catch(()=>{})};
-})();
-const loadImg=blob=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=URL.createObjectURL(blob)});
+          const polys = [Array.from({ length: n }, (_, i) => vertex(-90 - half + (360 * i) / n))];
+          for (let k = 0; k < n; k++) {
+            const mid = -90 + (360 * k) / n;
+            const a = mid - half;
+            const b = mid + half;
+            const poly = [vertex(a), vertex(b), edgeHit(b)];
+            corners
+              .map(([deg, pt]) => [(((deg - a) % 360) + 360) % 360, pt])
+              .filter(([d]) => d > 1e-6 && d < 2 * half - 1e-6)
+              .sort((p, q) => q[0] - p[0])
+              .forEach(([, pt]) => poly.push(pt));
+            poly.push(edgeHit(a));
+            polys.push(poly);
+          }
+          return polys;
+        }
 
-const prox=u=>u&&/^https?:/.test(u)?'https://wsrv.nl/?url='+encodeURIComponent(u):null;
-const urlList=u=>[u,prox(u)];
-const firstEmpty=from=>{const T=st.n+1;for(let k=1;k<=T;k++){const j=(from+k)%T;if(!st.cells[j].id)return j}return -1};
-function urlBlob(src){return new Promise(res=>{const im=new Image();if(!/^(data|blob):/.test(src))im.crossOrigin='anonymous';
-  im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}};
-  im.onerror=()=>res(null);im.src=src})}
-async function place(i,list,adv=true){
-  let blob=null;
-  for(const x of list){if(!x)continue;blob=x instanceof Blob?x:await urlBlob(x);if(blob)break}
-  const img=blob&&await loadImg(blob);
-  if(!img){toast('이미지를 불러오지 못했어요. 이미지 자체를 복사해서 붙여넣거나, 저장한 뒤 올려 주세요.');return false}
-  const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  cache.set(id,img);await DB.put(id,blob);
-  st.cells[i]={id,scale:1,ox:0,oy:0};
-  if(adv){const nx=firstEmpty(i);sel=nx>=0?nx:i;toast(`${nameOf(i)} 칸에 넣었어요`)}
-  commit();render();return true;
-}
-async function placeFiles(fs){
-  fs=[...fs].filter(f=>/^image\//.test(f.type));if(!fs.length)return toast('이미지 파일만 넣을 수 있어요');
+        function bounds(poly) {
+          const xs = poly.map((p) => p[0]);
+          const ys = poly.map((p) => p[1]);
+          const x = Math.min(...xs);
+          const y = Math.min(...ys);
+          return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+        }
 
-  const T=st.n+1,tg=[sel],after=[];for(let k=1;k<T;k++)after.push((sel+k)%T);
-  for(const j of after)if(tg.length<fs.length&&!st.cells[j].id)tg.push(j);
-  for(const j of after)if(tg.length<fs.length&&st.cells[j].id)tg.push(j);
-  const m=Math.min(fs.length,tg.length);toast(`${m}장 넣는 중…`);
-  for(let k=0;k<m;k++)await place(tg[k],[fs[k]],false);
-  const nx=firstEmpty(tg[m-1]);sel=nx>=0?nx:tg[m-1];render();
-  toast(`${m}장을 넣었어요`);
-}
-function placeFile(i,f){if(!f||!/^image\//.test(f.type)){toast('이미지 파일만 넣을 수 있어요');return}place(i,[f])}
-function fromTransfer(i,dt){
-  if(!dt)return false;
-  const f=[...(dt.files||[])].find(x=>/^image\//.test(x.type));if(f){placeFile(i,f);return true}
-  for(const it of dt.items||[])if(it.kind==='file'&&/^image\//.test(it.type)){placeFile(i,it.getAsFile());return true}
-  const html=dt.getData&&dt.getData('text/html'),m=html&&html.match(/<img[^>]+src=["']([^"']+)/i);
-  if(m){place(i,urlList(m[1].replace(/&amp;/g,'&')));return true}
-  const u=dt.getData&&(dt.getData('text/uri-list')||dt.getData('text/plain'));
-  if(u&&/^(https?:|data:image)/.test(u.trim())){place(i,urlList(u.trim().split('\n')[0]));return true}
-  return false;
-}
+        function tracePath(g, poly) {
+          g.beginPath();
+          poly.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+          g.closePath();
+        }
 
-document.addEventListener('paste',e=>{
-  const t=e.target,i=sel;if(i<0)return;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')){const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();placeFile(i,f)}return}
-  e.preventDefault();if(!fromTransfer(i,e.clipboardData))toast('복사된 이미지가 없어요. 이미지를 먼저 복사해 주세요.');
-});
-$('pasteBtn').onclick=async()=>{
-  const i=sel;
-  try{
-    if(!navigator.clipboard||!navigator.clipboard.read)throw 0;
-    const items=await navigator.clipboard.read();
-    for(const it of items){const ty=it.types.find(x=>/^image\//.test(x));if(ty){const b=await it.getType(ty);placeFile(i,new File([b],'clip',{type:ty}));return}}
-    for(const it of items)if(it.types.includes('text/plain')){const s=(await (await it.getType('text/plain')).text()).trim();if(/^https?:/.test(s)){place(i,urlList(s));return}}
-    toast('복사된 이미지가 없어요. 이미지를 먼저 복사해 주세요.');
-  }catch(e){toast(e&&e.name==='NotAllowedError'?'클립보드 접근이 허용되지 않았어요. 브라우저에서 허용하거나 Ctrl+V 해 주세요.':'이 브라우저에선 버튼 붙여넣기가 안 돼요. Ctrl+V 해 주세요.')}
-};
+        function contains([px, py], poly) {
+          let inside = false;
+          for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            const [xi, yi] = poly[i];
+            const [xj, yj] = poly[j];
+            if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
+          }
+          return inside;
+        }
 
-const ghost=$('ghost');let gh=null;
-function ghStart(src,x,y,onDrop){ghost.src=src;ghost.hidden=false;gh={onDrop};ghMove(x,y);if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
-function ghMove(x,y){ghost.style.left=x+'px';ghost.style.top=y+'px';const i=cellAt(x,y);if(i!==hover){hover=i;render()}}
-function ghEnd(x,y){const i=cellAt(x,y),g=gh;gh=null;ghost.hidden=true;hover=-1;render();if(g&&i>=0)g.onDrop(i)}
-function swap(i,j){if(i===j)return;[st.cells[i],st.cells[j]]=[st.cells[j],st.cells[i]];sel=j;commit();render();toast(`${nameOf(i)} ↔ ${nameOf(j)} 칸을 바꿨어요`)}
+        function cellAtPoint(point) {
+          const polys = shapes(board.width, state.count);
+          return polys.findIndex((poly) => contains(point, poly));
+        }
 
-const pts=new Map();let drag=null,pinch=null,changed=false;
-const toPt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
-const dist=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1};
-const clampS=s=>Math.min(4,Math.max(.3,s));
-cv.addEventListener('pointerdown',e=>{
-  cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1){const i=hit(toPt(e),cv.width);if(i<0)return;sel=i;const c=st.cells[i];
-    drag={i,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,ox:c.ox,oy:c.oy,moved:false,swap:false};
-    if(c.id&&cache.has(c.id))drag.lp=setTimeout(()=>{if(drag&&!drag.moved&&pts.size===1){drag.swap=true;const from=drag.i;ghStart(cache.get(c.id).src,drag.x,drag.y,j=>swap(from,j))}},420);
-    render()}
-  else if(pts.size===2&&drag){clearTimeout(drag.lp);pinch={i:drag.i,d:dist(),s:st.cells[drag.i].scale};drag.moved=true}
-});
-cv.addEventListener('pointermove',e=>{
-  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(drag){drag.x=e.clientX;drag.y=e.clientY}
-  if(drag&&drag.swap){ghMove(e.clientX,e.clientY);return}
-  if(pinch&&pts.size===2){const c=st.cells[pinch.i];if(c.id){c.scale=clampS(pinch.s*dist()/pinch.d);changed=true;render()}return}
-  if(!drag||pinch)return;
-  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;clearTimeout(drag.lp)}
-  const c=st.cells[drag.i];if(drag.moved&&c.id){const w=cv.getBoundingClientRect().width;c.ox=drag.ox+dx/w;c.oy=drag.oy+dy/w;changed=true;render()}
-});
-const up=e=>{
-  pts.delete(e.pointerId);if(pts.size)return;
-  if(drag){clearTimeout(drag.lp);if(drag.swap)ghEnd(e.clientX,e.clientY)}
-  if(changed){commit();changed=false}
-  drag=null;pinch=null;
-};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('contextmenu',e=>e.preventDefault());
-let wheelT;
-cv.addEventListener('wheel',e=>{const i=sel;if(i<0||!st.cells[i]||!st.cells[i].id)return;e.preventDefault();
-  const c=st.cells[i];c.scale=clampS(c.scale*Math.exp(-e.deltaY*.0015));render();clearTimeout(wheelT);wheelT=setTimeout(commit,350)},{passive:false});
-cv.addEventListener('dragover',e=>e.preventDefault());
-cv.addEventListener('drop',e=>{e.preventDefault();const i=hit(toPt(e),cv.width);if(i<0)return;const fl=[...(e.dataTransfer.files||[])].filter(f=>/^image\//.test(f.type));if(fl.length>1){sel=i;placeFiles(fl);return}if(!fromTransfer(i,e.dataTransfer))toast('이 항목은 넣을 수 없어요')});
-cv.addEventListener('keydown',e=>{const T=st.n+1;if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}
-  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){sel=(sel+(e.key==='ArrowRight'?1:T-1))%T;render()}});
+        function toBoardPoint(clientX, clientY) {
+          const r = board.getBoundingClientRect();
+          return [((clientX - r.left) / r.width) * board.width, ((clientY - r.top) / r.height) * board.height];
+        }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)$('pv').hidden=true});
-$('upBtn').onclick=()=>$('file').click();
-$('file').onchange=()=>{const f=$('file').files;if(f&&f.length)placeFiles(f);$('file').value=''};
+        function cellAtClient(clientX, clientY) {
+          const r = board.getBoundingClientRect();
+          if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) return -1;
+          return cellAtPoint(toBoardPoint(clientX, clientY));
+        }
 
-function stepper(id,min,max,key,live,ap){
-  ap=ap||(v=>{st[key]=v});
-  const inp=$(id),fix=v=>Math.min(max,Math.max(min,Math.round(+v)||0));
-  inp.min=min;inp.max=max;inp.step=1;
-  const set=v=>{v=fix(v);inp.value=v;if(st[key]!==v){ap(v);render();commit()}};
-  if(live)inp.addEventListener('input',()=>{if(inp.value==='')return;const v=fix(inp.value);if(st[key]!==v){ap(v);render()}});
-  inp.addEventListener('change',()=>{const v=fix(inp.value);inp.value=v;if(st[key]!==v)ap(v);render();if(last[key]!==v)commit()});
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur()});
-  $(id+'Up').onclick=()=>set(st[key]+1);
-  $(id+'Dn').onclick=()=>set(st[key]-1);
-}
+        function draw(g, S, forExport) {
+          const polys = shapes(S, state.count);
+          const lineWidth = (state.width * S) / 1000;
 
-function resizeN(v){
-  while(st.n>v){
-    let j=-1;for(let k=st.n;k>=1;k--)if(!st.cells[k].id){j=k;break}
-    if(j>0){st.cells.splice(j,1);st.cells.push(blank());if(sel===j)sel=0;else if(sel>j)sel--}
-    st.n--;
-  }
-  st.n=v;
-}
-stepper('n',MINN,MAXN,'n',false,resizeN);
-stepper('lw',0,MAXLW,'lw',true);
-function syncUI(){
-  $('n').value=st.n;$('lw').value=st.lw;
-  $('lineC').value=st.line;$('hex').textContent=st.line.toUpperCase();
-  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',+b.dataset.o===st.out));
-}
-$('lineC').addEventListener('input',()=>{st.line=$('lineC').value;syncUI();render()});
-$('lineC').addEventListener('change',commit);
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.out=+b.dataset.o;syncUI();persist()});
-let resetArm=0;
-$('reset').onclick=()=>{if(Date.now()-resetArm>3000){resetArm=Date.now();$('reset').textContent='한 번 더!';setTimeout(()=>$('reset').textContent='초기화',3000);return}
-  resetArm=0;$('reset').textContent='초기화';st.cells=Array.from({length:MAXN+1},blank);sel=0;commit();render();toast('초기화했어요. 되돌리기로 복구할 수 있어요')};
+          g.clearRect(0, 0, S, S);
+          g.fillStyle = state.line;
+          g.fillRect(0, 0, S, S);
 
-let pvUrl=null;
-function preview(blob){if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=URL.createObjectURL(blob);$('pvImg').src=pvUrl;$('pv').hidden=false}
-$('pvX').onclick=()=>$('pv').hidden=true;$('pv').addEventListener('click',e=>{if(e.target.id==='pv')$('pv').hidden=true});
-$('save').onclick=async()=>{
-  const S=st.out,c=document.createElement('canvas');c.width=c.height=S;draw(c.getContext('2d'),S,true);
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('저장에 실패했어요');return}
-  const name='최애구절판.png';
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('저장했어요!');
-  if(matchMedia('(pointer:coarse)').matches)preview(blob);
-};
+          polys.forEach((poly, i) => {
+            const cell = state.cells[i];
+            const img = imageOf(cell);
+            g.save();
+            tracePath(g, poly);
+            g.clip();
+            if (img) {
+              const b = bounds(poly);
+              const s = Math.max(b.w / img.naturalWidth, b.h / img.naturalHeight) * cell.scale;
+              const w = img.naturalWidth * s;
+              const h = img.naturalHeight * s;
+              g.drawImage(img, b.x + b.w / 2 + cell.ox * S - w / 2, b.y + b.h / 2 + cell.oy * S - h / 2, w, h);
+            } else {
+              g.fillStyle = i === 0 ? "#e9eef8" : "#f0f3f9";
+              g.fill();
+              if (!forExport) drawPlus(g, poly, S * (i === 0 ? 0.022 : 0.016), S);
+            }
+            if (!forExport && i === hovered) {
+              g.fillStyle = "#1d5bf033";
+              g.fill();
+            }
+            g.restore();
+          });
 
-let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+          if (lineWidth > 0) {
+            g.strokeStyle = state.line;
+            g.lineWidth = lineWidth;
+            g.lineJoin = "round";
+            polys.forEach((poly) => {
+              tracePath(g, poly);
+              g.stroke();
+            });
+            g.lineWidth = lineWidth * 2;
+            g.strokeRect(0, 0, S, S);
+          }
 
-try{
-  const s=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(s&&Array.isArray(s.cells)){
-    const cells=Array.from({length:MAXN+1},(_,i)=>({...blank(),...(s.cells[i]||{})}));
-    st={n:Math.min(MAXN,Math.max(MINN,+s.n||8)),line:/^#[0-9a-f]{6}$/i.test(s.line)?s.line:'#ffffff',lw:Math.min(MAXLW,Math.max(0,+s.lw||0)),out:OUTS.includes(+s.out)?+s.out:2000,cells};
-  }
-}catch(e){}
-(async()=>{
-  const used=new Set(st.cells.map(c=>c.id).filter(Boolean));
-  for(const id of used){const b=await DB.get(id),im=b&&await loadImg(b);if(im)cache.set(id,im);else st.cells.forEach((c,i)=>{if(c.id===id)st.cells[i]=blank()})}
-  for(const k of await DB.keys())if(!used.has(k))DB.del(k);
-  last=snap();render();
-})();
-last=snap();hbtn();syncUI();render();
-if(document.fonts)document.fonts.ready.then(render);
-}
-</script>
-</body>
+          const mark = hovered >= 0 ? hovered : selected;
+          if (!forExport && polys[mark]) {
+            g.save();
+            tracePath(g, polys[mark]);
+            g.clip();
+            g.fillStyle = "rgba(64,160,255,.14)";
+            g.fill();
+            g.strokeStyle = ACCENT;
+            g.lineWidth = S * 0.009 + lineWidth;
+            g.stroke();
+            g.restore();
+          }
+        }
+
+        function drawPlus(g, poly, size, S) {
+          const cx = poly.reduce((sum, p) => sum + p[0], 0) / poly.length;
+          const cy = poly.reduce((sum, p) => sum + p[1], 0) / poly.length;
+          g.strokeStyle = "#a9b6d3";
+          g.lineWidth = S * 0.004;
+          g.lineCap = "round";
+          g.beginPath();
+          g.moveTo(cx - size, cy);
+          g.lineTo(cx + size, cy);
+          g.moveTo(cx, cy - size);
+          g.lineTo(cx, cy + size);
+          g.stroke();
+        }
+
+        function render() {
+          if (selected > state.count) selected = 0;
+          draw(boardCtx, board.width, false);
+          $("selectedName").textContent = cellName(selected);
+          $("saveBtn").disabled = !state.cells.slice(0, state.count + 1).some(imageOf);
+        }
+
+        new ResizeObserver(() => {
+          const w = board.clientWidth;
+          if (!w) return;
+          const px = Math.min(1800, Math.round(w * (window.devicePixelRatio || 1)));
+          if (board.width !== px) board.width = board.height = px;
+          render();
+        }).observe(board);
+
+        function saveSettings() {
+          const { count, line, width, size } = state;
+          try {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify({ count, line, width, size }));
+          } catch {}
+        }
+
+        const toNumber = (v, min, max, fallback) => (Number.isFinite(+v) ? clamp(+v, min, max) : fallback);
+
+        function readSettings(raw) {
+          return {
+            count: Math.round(toNumber(raw.count ?? raw.n, MIN_COUNT, MAX_COUNT, 8)),
+            line: isHexColor(raw.line) ? raw.line : "#ffffff",
+            width: Math.round(toNumber(raw.width ?? raw.lw, 0, MAX_LINE, 8)),
+            size: SIZES.includes(+(raw.size ?? raw.out)) ? +(raw.size ?? raw.out) : 2000,
+          };
+        }
+
+        function readCells(rawCells, idOf) {
+          return Array.from({ length: MAX_COUNT + 1 }, (_, i) => {
+            const c = rawCells[i] || {};
+            const id = idOf(c);
+            if (!id) return emptyCell();
+            return {
+              id,
+              scale: toNumber(c.scale, 0.3, 4, 1),
+              ox: toNumber(c.ox, -2, 2, 0),
+              oy: toNumber(c.oy, -2, 2, 0),
+            };
+          });
+        }
+
+        const snapshot = () => ({
+          count: state.count,
+          line: state.line,
+          width: state.width,
+          cells: state.cells.map((c) => ({ ...c })),
+        });
+
+        function updateHistoryButtons() {
+          $("undoBtn").disabled = !past.length;
+          $("redoBtn").disabled = !future.length;
+        }
+
+        function commit() {
+          if (current) past.push(current);
+          if (past.length > HISTORY_LIMIT) past.shift();
+          future = [];
+          current = snapshot();
+          saveSettings();
+          updateHistoryButtons();
+        }
+
+        function restore(snap) {
+          state = {
+            ...state,
+            count: snap.count,
+            line: snap.line,
+            width: snap.width,
+            cells: snap.cells.map((c) => ({ ...c })),
+          };
+          syncControls();
+          render();
+          saveSettings();
+          updateHistoryButtons();
+        }
+
+        function undo() {
+          if (!past.length) return;
+          future.push(current);
+          current = past.pop();
+          restore(current);
+        }
+
+        function redo() {
+          if (!future.length) return;
+          past.push(current);
+          current = future.pop();
+          restore(current);
+        }
+
+        const loadImage = (blob) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = URL.createObjectURL(blob);
+          });
+
+        const proxyUrl = (url) =>
+          /^https?:/.test(url || "") ? "https://wsrv.nl/?url=" + encodeURIComponent(url) : null;
+
+        function urlToBlob(src) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            if (!/^(data|blob):/.test(src)) img.crossOrigin = "anonymous";
+            img.onload = () => {
+              try {
+                const c = document.createElement("canvas");
+                c.width = img.naturalWidth;
+                c.height = img.naturalHeight;
+                c.getContext("2d").drawImage(img, 0, 0);
+                c.toBlob(resolve, "image/png");
+              } catch {
+                resolve(null);
+              }
+            };
+            img.onerror = () => resolve(null);
+            img.src = src;
+          });
+        }
+
+        async function storeImage(blob) {
+          const img = await loadImage(blob);
+          if (!img) return null;
+          const id = newId();
+          library.set(id, { img, blob });
+          return id;
+        }
+
+        function nextEmpty(from) {
+          const total = state.count + 1;
+          for (let k = 1; k <= total; k++) {
+            const j = (from + k) % total;
+            if (!state.cells[j].id) return j;
+          }
+          return -1;
+        }
+
+        async function placeImage(index, sources, { advance = true } = {}) {
+          let blob = null;
+          for (const src of sources) {
+            if (!src) continue;
+            blob = src instanceof Blob ? src : await urlToBlob(src);
+            if (blob) break;
+          }
+          const id = blob && (await storeImage(blob));
+          if (!id) {
+            toast("이미지를 불러오지 못했어요. 이미지 자체를 복사해서 붙여넣거나, 저장한 뒤 올려 주세요.");
+            return false;
+          }
+          state.cells[index] = { id, scale: 1, ox: 0, oy: 0 };
+          if (advance) {
+            const next = nextEmpty(index);
+            selected = next >= 0 ? next : index;
+            toast(`${cellName(index)} 칸에 넣었어요`);
+          }
+          commit();
+          render();
+          return true;
+        }
+
+        function targetCell() {
+          if (selected >= 0) return selected;
+          const empty = state.cells[0].id ? nextEmpty(0) : 0;
+          return empty >= 0 ? empty : 0;
+        }
+
+        const placeUrl = (index, url) => placeImage(index, [url, proxyUrl(url)]);
+
+        function placeFile(index, file) {
+          if (!file || !isImageType(file.type)) return toast(MSG_ONLY_IMAGES);
+          placeImage(index, [file]);
+        }
+
+        async function placeFiles(fileList) {
+          const files = [...fileList].filter((f) => isImageType(f.type));
+          if (!files.length) return toast(MSG_ONLY_IMAGES);
+
+          selected = targetCell();
+          const total = state.count + 1;
+          const rest = Array.from({ length: total - 1 }, (_, k) => (selected + k + 1) % total);
+          const targets = [
+            selected,
+            ...rest.filter((j) => !state.cells[j].id),
+            ...rest.filter((j) => state.cells[j].id),
+          ];
+          const amount = Math.min(files.length, targets.length);
+
+          toast(`${amount}장 넣는 중…`);
+          for (let k = 0; k < amount; k++) await placeImage(targets[k], [files[k]], { advance: false });
+
+          const next = nextEmpty(targets[amount - 1]);
+          selected = next >= 0 ? next : targets[amount - 1];
+          render();
+          toast(`${amount}장을 넣었어요`);
+        }
+
+        function transferSource(dt) {
+          if (!dt) return null;
+          const file =
+            [...(dt.files || [])].find((f) => isImageType(f.type)) ||
+            [...(dt.items || [])].find((it) => it.kind === "file" && isImageType(it.type))?.getAsFile();
+          if (file) return { file };
+          const html = dt.getData?.("text/html");
+          const imgSrc = html?.match(/<img[^>]+src=["']([^"']+)/i)?.[1];
+          if (imgSrc) return { url: imgSrc.replace(/&amp;/g, "&") };
+          const text = (dt.getData?.("text/uri-list") || dt.getData?.("text/plain") || "").trim();
+          if (/^(https?:|data:image)/.test(text)) return { url: text.split("\n")[0] };
+          return null;
+        }
+
+        function placeFromTransfer(index, dt) {
+          const source = transferSource(dt);
+          if (!source) return false;
+          if (source.file) placeFile(index, source.file);
+          else placeUrl(index, source.url);
+          return true;
+        }
+
+        document.addEventListener("paste", (e) => {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+            const file = [...(e.clipboardData?.files || [])].find((f) => isImageType(f.type));
+            if (file) {
+              e.preventDefault();
+              placeFile(targetCell(), file);
+            }
+            return;
+          }
+          e.preventDefault();
+          if (!placeFromTransfer(targetCell(), e.clipboardData)) toast(MSG_NO_IMAGE);
+        });
+
+        $("pasteBtn").onclick = async () => {
+          const index = targetCell();
+          try {
+            if (!navigator.clipboard?.read) throw new Error("unsupported");
+            const items = await navigator.clipboard.read();
+            for (const item of items) {
+              const type = item.types.find(isImageType);
+              if (type) return placeFile(index, new File([await item.getType(type)], "clipboard", { type }));
+            }
+            for (const item of items) {
+              if (!item.types.includes("text/plain")) continue;
+              const text = (await (await item.getType("text/plain")).text()).trim();
+              if (/^https?:/.test(text)) return placeUrl(index, text);
+            }
+            toast(MSG_NO_IMAGE);
+          } catch (err) {
+            toast(
+              err?.name === "NotAllowedError"
+                ? "클립보드 접근이 허용되지 않았어요. 브라우저에서 허용하거나 Ctrl+V 해 주세요."
+                : "이 브라우저에선 버튼 붙여넣기가 안 돼요. Ctrl+V 해 주세요.",
+            );
+          }
+        };
+
+        $("uploadBtn").onclick = () => $("uploadInput").click();
+        $("uploadInput").onchange = () => {
+          const files = $("uploadInput").files;
+          if (files?.length) placeFiles(files);
+          $("uploadInput").value = "";
+        };
+
+        const ghost = $("dragGhost");
+        let ghostDrop = null;
+
+        function startGhost(src, x, y, onDrop) {
+          ghost.src = src;
+          ghost.hidden = false;
+          ghostDrop = onDrop;
+          moveGhost(x, y);
+          try {
+            navigator.vibrate?.(12);
+          } catch {}
+        }
+
+        function moveGhost(x, y) {
+          ghost.style.left = x + "px";
+          ghost.style.top = y + "px";
+          const i = cellAtClient(x, y);
+          if (i !== hovered) {
+            hovered = i;
+            render();
+          }
+        }
+
+        function endGhost(x, y) {
+          const target = cellAtClient(x, y);
+          const onDrop = ghostDrop;
+          ghostDrop = null;
+          ghost.hidden = true;
+          hovered = -1;
+          render();
+          if (onDrop && target >= 0) onDrop(target);
+        }
+
+        function swapCells(a, b) {
+          if (a === b) return;
+          [state.cells[a], state.cells[b]] = [state.cells[b], state.cells[a]];
+          selected = b;
+          commit();
+          render();
+          toast(`${cellName(a)} ↔ ${cellName(b)} 칸을 바꿨어요`);
+        }
+
+        const clampScale = (s) => clamp(s, 0.3, 4);
+        const pointers = new Map();
+        let drag = null;
+        let pinch = null;
+        let moved = false;
+
+        const pinchDistance = () => {
+          const [a, b] = [...pointers.values()];
+          return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        };
+
+        board.addEventListener("pointerdown", (e) => {
+          board.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 1) {
+            const i = cellAtPoint(toBoardPoint(e.clientX, e.clientY));
+            if (i < 0) return;
+            selected = i;
+            const cell = state.cells[i];
+            drag = {
+              index: i,
+              startX: e.clientX,
+              startY: e.clientY,
+              x: e.clientX,
+              y: e.clientY,
+              ox: cell.ox,
+              oy: cell.oy,
+              moved: false,
+              swapping: false,
+            };
+            if (imageOf(cell)) {
+              drag.timer = setTimeout(() => {
+                if (!drag || drag.moved || pointers.size !== 1) return;
+                drag.swapping = true;
+                const from = drag.index;
+                startGhost(imageOf(cell).src, drag.x, drag.y, (to) => swapCells(from, to));
+              }, 420);
+            }
+            render();
+          } else if (pointers.size === 2 && drag) {
+            clearTimeout(drag.timer);
+            drag.moved = true;
+            pinch = { index: drag.index, distance: pinchDistance(), scale: state.cells[drag.index].scale };
+          }
+        });
+
+        board.addEventListener("pointermove", (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (drag) {
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+          }
+          if (drag?.swapping) return moveGhost(e.clientX, e.clientY);
+
+          if (pinch && pointers.size === 2) {
+            const cell = state.cells[pinch.index];
+            if (cell.id) {
+              cell.scale = clampScale((pinch.scale * pinchDistance()) / pinch.distance);
+              moved = true;
+              render();
+            }
+            return;
+          }
+          if (!drag || pinch) return;
+
+          const dx = e.clientX - drag.startX;
+          const dy = e.clientY - drag.startY;
+          if (Math.abs(dx) + Math.abs(dy) > 6) {
+            drag.moved = true;
+            clearTimeout(drag.timer);
+          }
+          const cell = state.cells[drag.index];
+          if (drag.moved && cell.id) {
+            const w = board.getBoundingClientRect().width;
+            cell.ox = drag.ox + dx / w;
+            cell.oy = drag.oy + dy / w;
+            moved = true;
+            render();
+          }
+        });
+
+        const pointerEnd = (e) => {
+          pointers.delete(e.pointerId);
+          if (pointers.size) return;
+          if (drag) {
+            clearTimeout(drag.timer);
+            if (drag.swapping) endGhost(e.clientX, e.clientY);
+          }
+          if (moved) {
+            commit();
+            moved = false;
+          }
+          drag = null;
+          pinch = null;
+        };
+        board.addEventListener("pointerup", pointerEnd);
+        board.addEventListener("pointercancel", pointerEnd);
+        board.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        let wheelTimer;
+        board.addEventListener(
+          "wheel",
+          (e) => {
+            const cell = state.cells[selected];
+            if (!cell?.id) return;
+            e.preventDefault();
+            cell.scale = clampScale(cell.scale * Math.exp(-e.deltaY * 0.0015));
+            render();
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(commit, 350);
+          },
+          { passive: false },
+        );
+
+        document.addEventListener("pointerdown", (e) => {
+          if (selected < 0 || e.target.closest(".stage, .panel, .tools, .history, .modal, button, input, label"))
+            return;
+          selected = -1;
+          render();
+        });
+
+        board.addEventListener("dragover", (e) => e.preventDefault());
+        board.addEventListener("drop", (e) => {
+          e.preventDefault();
+          const i = cellAtPoint(toBoardPoint(e.clientX, e.clientY));
+          if (i < 0) return;
+          const files = [...(e.dataTransfer.files || [])].filter((f) => isImageType(f.type));
+          if (files.length > 1) {
+            selected = i;
+            placeFiles(files);
+          } else if (!placeFromTransfer(i, e.dataTransfer)) {
+            toast("이 항목은 넣을 수 없어요");
+          }
+        });
+
+        board.addEventListener("keydown", (e) => {
+          const total = state.count + 1;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            $("uploadInput").click();
+          } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            selected = selected < 0 ? 0 : (selected + (e.key === "ArrowRight" ? 1 : total - 1)) % total;
+            render();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !$("previewModal").hidden) $("previewModal").hidden = true;
+          if (!(e.ctrlKey || e.metaKey) || e.target?.tagName === "INPUT") return;
+          const key = e.key.toLowerCase();
+          if (key === "z" && !e.shiftKey) {
+            e.preventDefault();
+            undo();
+          } else if ((key === "z" && e.shiftKey) || key === "y") {
+            e.preventDefault();
+            redo();
+          }
+        });
+
+        $("undoBtn").onclick = undo;
+        $("redoBtn").onclick = redo;
+
+        function setCount(n) {
+          while (state.count > n) {
+            const empty = state.cells.slice(1, state.count + 1).findLastIndex((c) => !c.id) + 1;
+            if (empty > 0) {
+              state.cells.splice(empty, 1);
+              state.cells.push(emptyCell());
+              if (selected === empty) selected = 0;
+              else if (selected > empty) selected--;
+            }
+            state.count--;
+          }
+          state.count = n;
+        }
+
+        function bindStepper(prefix, key, min, max, { live, apply = (v) => (state[key] = v) }) {
+          const input = $(prefix + "Input");
+          const fix = (v) => clamp(Math.round(+v) || 0, min, max);
+          Object.assign(input, { min, max, step: 1 });
+
+          const set = (v) => {
+            v = fix(v);
+            input.value = v;
+            if (state[key] === v) return;
+            apply(v);
+            render();
+            commit();
+          };
+          if (live) {
+            input.addEventListener("input", () => {
+              if (input.value === "") return;
+              const v = fix(input.value);
+              if (state[key] !== v) {
+                apply(v);
+                render();
+              }
+            });
+          }
+          input.addEventListener("change", () => {
+            const v = fix(input.value);
+            input.value = v;
+            if (state[key] !== v) apply(v);
+            render();
+            if (current[key] !== v) commit();
+          });
+          input.addEventListener("keydown", (e) => e.key === "Enter" && input.blur());
+          $(prefix + "Up").onclick = () => set(state[key] + 1);
+          $(prefix + "Down").onclick = () => set(state[key] - 1);
+        }
+
+        bindStepper("count", "count", MIN_COUNT, MAX_COUNT, { live: false, apply: setCount });
+        bindStepper("width", "width", 0, MAX_LINE, { live: true });
+
+        function syncControls() {
+          $("countInput").value = state.count;
+          $("widthInput").value = state.width;
+          $("colorInput").value = state.line;
+          $("colorText").textContent = state.line.toUpperCase();
+          document
+            .querySelectorAll("#sizeGroup button")
+            .forEach((b) => b.setAttribute("aria-checked", +b.dataset.size === state.size));
+        }
+
+        $("colorInput").addEventListener("input", () => {
+          state.line = $("colorInput").value;
+          syncControls();
+          render();
+        });
+        $("colorInput").addEventListener("change", commit);
+
+        document.querySelectorAll("#sizeGroup button").forEach((b) => {
+          b.onclick = () => {
+            state.size = +b.dataset.size;
+            syncControls();
+            saveSettings();
+          };
+        });
+
+        let resetTimer = null;
+        const resetBtn = $("resetBtn");
+        const disarmReset = () => {
+          clearTimeout(resetTimer);
+          resetTimer = null;
+          resetBtn.classList.remove("armed");
+          resetBtn.dataset.tip = "초기화";
+        };
+        resetBtn.onclick = () => {
+          if (!resetTimer) {
+            resetBtn.classList.add("armed");
+            resetBtn.dataset.tip = "한 번 더 누르면 초기화";
+            toast("한 번 더 누르면 초기화돼요");
+            resetTimer = setTimeout(disarmReset, 3000);
+            return;
+          }
+          disarmReset();
+          state.cells = emptyCells();
+          selected = 0;
+          commit();
+          render();
+          toast("초기화했어요. 되돌리기로 복구할 수 있어요");
+        };
+
+        async function saveFile(blob, filename) {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          return true;
+        }
+
+        let previewUrl = null;
+        function showPreview(blob) {
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(blob);
+          $("previewImg").src = previewUrl;
+          $("previewModal").hidden = false;
+        }
+        $("previewClose").onclick = () => ($("previewModal").hidden = true);
+        $("previewModal").addEventListener("click", (e) => {
+          if (e.target === $("previewModal")) $("previewModal").hidden = true;
+        });
+
+        $("saveBtn").onclick = async () => {
+          const S = state.size;
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = S;
+          draw(canvas.getContext("2d"), S, true);
+          const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+          if (!blob) return toast("저장에 실패했어요");
+
+          const result = await saveFile(blob, "최애구절판.png");
+          if (result === null) return;
+          if (!result) return showPreview(blob);
+          toast("저장했어요!");
+          if (matchMedia("(pointer: coarse)").matches) showPreview(blob);
+        };
+
+        const blobToDataUrl = (blob) =>
+          new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+
+        function dataUrlToBlob(url) {
+          const m = /^data:([^;,]*)(;base64)?,(.*)$/s.exec(url || "");
+          if (!m || !m[2]) return null;
+          const bin = atob(m[3]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new Blob([bytes], { type: m[1] || "image/png" });
+        }
+
+        $("backupBtn").onclick = async () => {
+          const ids = [...new Set(state.cells.map((c) => c.id).filter((id) => library.has(id)))];
+          if (!ids.length) return toast("백업할 이미지가 없어요");
+
+          toast("백업 파일 만드는 중…");
+          const imageData = [];
+          for (const id of ids) imageData.push(await blobToDataUrl(library.get(id).blob));
+
+          const data = {
+            app: BACKUP_APP,
+            version: 2,
+            count: state.count,
+            line: state.line,
+            width: state.width,
+            size: state.size,
+            cells: state.cells.map((c) => ({ img: ids.indexOf(c.id), scale: c.scale, ox: c.ox, oy: c.oy })),
+            images: imageData,
+          };
+          const d = new Date();
+          const pad = (x) => String(x).padStart(2, "0");
+          const filename = `최애구절판-백업-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+
+          const result = await saveFile(new Blob([JSON.stringify(data)], { type: "application/json" }), filename);
+          if (result) toast("백업 파일을 저장했어요");
+          else if (result === false) toast("이 화면에선 파일 저장이 막혀 있어요");
+        };
+
+        $("restoreBtn").onclick = () => $("restoreInput").click();
+        $("restoreInput").onchange = async () => {
+          const file = $("restoreInput").files[0];
+          $("restoreInput").value = "";
+          if (!file) return;
+
+          let data;
+          try {
+            data = JSON.parse(await file.text());
+          } catch {
+            return toast(MSG_NOT_BACKUP);
+          }
+          if (data?.app !== BACKUP_APP || !Array.isArray(data.cells) || !Array.isArray(data.images))
+            return toast(MSG_NOT_BACKUP);
+
+          toast("불러오는 중…");
+          const ids = [];
+          for (const url of data.images) {
+            const blob = dataUrlToBlob(url);
+            ids.push(blob ? await storeImage(blob) : null);
+          }
+          state = { ...readSettings(data), cells: readCells(data.cells, (c) => ids[c.img] || null) };
+          selected = 0;
+          commit();
+          syncControls();
+          render();
+          toast("백업을 불러왔어요");
+        };
+
+        let toastTimer;
+        function toast(message) {
+          const el = $("toast");
+          el.textContent = message;
+          el.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+          if (saved) state = { ...state, ...readSettings(saved) };
+        } catch {}
+        try {
+          localStorage.removeItem("choiae-gujeolpan-v3");
+          indexedDB.deleteDatabase("choiae-gujeolpan");
+        } catch {}
+
+        window.addEventListener("beforeunload", (e) => {
+          if (!state.cells.some((c) => c.id)) return;
+          e.preventDefault();
+          e.returnValue = "";
+        });
+
+        current = snapshot();
+        updateHistoryButtons();
+        syncControls();
+        render();
+        document.fonts?.ready.then(render);
+      })();
+    </script>
+  </body>
 </html>
